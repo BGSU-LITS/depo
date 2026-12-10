@@ -8,6 +8,7 @@ use Lits\Action\AuthDatabaseAction;
 use Lits\Data\ShelfData;
 use Lits\Data\SpaceData;
 use Lits\Data\TrayData;
+use Lits\Exception\InvalidDataException;
 use Safe\Exceptions\DatetimeException;
 use Slim\Exception\HttpBadRequestException;
 use Slim\Exception\HttpInternalServerErrorException;
@@ -32,12 +33,12 @@ final class TraySpaceAction extends AuthDatabaseAction
             );
         }
 
-        $context = [
-            'status' => $this->data['status'] ?? 'total',
-            'trays' => TrayData::all($this->settings, $this->database),
-        ];
-
         try {
+            $context = [
+                'status' => $this->data['status'] ?? 'total',
+                'trays' => TrayData::all($this->settings, $this->database),
+            ];
+
             $context['space'] = SpaceData::fromTrayId(
                 $this->data['tray'],
                 $this->settings,
@@ -70,6 +71,7 @@ final class TraySpaceAction extends AuthDatabaseAction
     /**
      * @return array<array<array<array<string>>>>
      * @throws DatetimeException
+     * @throws InvalidDataException
      */
     private function modules(SpaceData $space, ?string $status): array
     {

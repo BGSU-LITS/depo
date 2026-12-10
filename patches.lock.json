@@ -1,0 +1,17 @@
+{
+    "_hash": "e289e25ec24fa1b06bad5d90d96f24ca3f41a50149ac64b93a2f00e89682d2db",
+    "patches": {
+        "improved/iterable": [
+            {
+                "package": "improved/iterable",
+                "description": "Deprecations",
+                "url": "/web/lib/patches/improved-iterable-deprecations.patch",
+                "sha256": "fb5af601c8bbfcd36570617d29727580a70a9d7165624fd83c36c9263e47538a",
+                "depth": 1,
+                "extra": {
+                    "provenance": "dependency:improved/iterable"
+                }
+            }
+        ]
+    }
+}

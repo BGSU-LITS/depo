@@ -167,6 +167,7 @@ final class SpaceData extends DatabaseData
     /**
      * @return array<string, self>
      * @throws DatetimeException
+     * @throws InvalidDataException
      */
     public static function all(
         Settings $settings,

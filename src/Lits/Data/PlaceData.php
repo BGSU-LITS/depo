@@ -13,7 +13,7 @@ use function Safe\preg_match;
 
 final class PlaceData extends DatabaseData
 {
-    public const PATTERN_BARCODE = '
+    public const string PATTERN_BARCODE = '
         /^
         8                               # All barcodes begin with eight
         (?<module>      \d{1})
@@ -28,7 +28,7 @@ final class PlaceData extends DatabaseData
         $/x
     ';
 
-    public const PATTERN_BARCODE_MYSQL = '^8[0-9]{9}([0-9]{2}.?)?$';
+    public const string PATTERN_BARCODE_MYSQL = '^8[0-9]{9}([0-9]{2}.?)?$';
 
     public ?int $item_id = null;
     public string $module;
@@ -71,6 +71,7 @@ final class PlaceData extends DatabaseData
         return null;
     }
 
+    /** @throws InvalidDataException */
     public static function fromItem(ItemData $item): ?self
     {
         foreach ($item->barcodes as $barcode) {
@@ -91,8 +92,8 @@ final class PlaceData extends DatabaseData
     }
 
     /**
-     * @throws \PDOException
      * @throws InvalidDataException
+     * @throws \PDOException
      */
     public function save(): void
     {

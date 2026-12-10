@@ -9,6 +9,7 @@ use League\Csv\Reader;
 use League\Csv\UnavailableStream;
 use Lits\Command;
 use Lits\Config\CsvConfig;
+use Lits\Exception\FailedCommandException;
 use Lits\Exception\InvalidConfigException;
 use Lits\Exception\InvalidDataException;
 use Safe\Exceptions\DatetimeException;
@@ -26,6 +27,7 @@ final class CsvData extends DatabaseData
     private string $biblios_column;
 
     /**
+     * @throws FailedCommandException
      * @throws InvalidConfigException
      * @throws InvalidDataException
      */
@@ -44,7 +46,11 @@ final class CsvData extends DatabaseData
 
                 try {
                     $this->saveItem($catalog, $row);
-                } catch (InvalidDataException | \PDOException $exception) {
+                } catch (
+                    DatetimeException |
+                    InvalidDataException |
+                    \PDOException $exception
+                ) {
                     Command::output(\PHP_EOL . (string) $exception . \PHP_EOL);
 
                     continue;
@@ -77,7 +83,7 @@ final class CsvData extends DatabaseData
 
         try {
             /** @var Reader<array<string, ?string>> $csv */
-            $csv = Reader::createFromPath($file);
+            $csv = Reader::from($file);
         } catch (UnavailableStream $exception) {
             throw new InvalidDataException(
                 'The CSV file could not be read',

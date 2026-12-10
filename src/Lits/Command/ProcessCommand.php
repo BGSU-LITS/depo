@@ -27,6 +27,7 @@ final class ProcessCommand extends DatabaseCommand
                 ->orderBy('id', 'asc'),
         );
 
+        /** @var list<string|null> $options */
         $options = $statement->fetchAll(\PDO::FETCH_COLUMN, 0);
 
         if ($options === []) {

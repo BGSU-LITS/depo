@@ -49,7 +49,6 @@ return function (Framework $framework): void {
         ->get('/items[/{barcode}]', ItemsAction::class)
         ->setName('items');
 
-    /** @psalm-suppress InvalidArgument */
     ItemsAction::addFileRoutes($framework->app(), '/items/{barcode}');
 
     $framework->app()
@@ -59,7 +58,6 @@ return function (Framework $framework): void {
         ->get('/shelves/missing', MissingShelvesAction::class)
         ->setName('shelves/missing');
 
-    /** @psalm-suppress InvalidArgument */
     MissingShelvesAction::addFileRoutes($framework->app(), 'shelves/missing');
 
     $framework->app()

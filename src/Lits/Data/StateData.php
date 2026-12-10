@@ -72,8 +72,8 @@ final class StateData extends DatabaseData
     }
 
     /**
-     * @throws \PDOException
      * @throws DuplicateInsertException
+     * @throws \PDOException
      */
     public function save(): void
     {
@@ -87,7 +87,10 @@ final class StateData extends DatabaseData
         ]);
     }
 
-    /** @return array<self> */
+    /**
+     * @return list<StateData>
+     * @throws InvalidDataException
+     */
     public static function all(Settings $settings, Database $database): array
     {
         $statement = $database->execute(

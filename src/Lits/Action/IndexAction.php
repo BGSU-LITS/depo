@@ -27,25 +27,26 @@ final class IndexAction extends AuthDatabaseAction
 
         $route = RouteContext::fromRequest($this->request)->getRoute();
 
-        $context = [
-            'iframe' => !\is_null($route) && $route->getName() === 'iframe',
-            'updated' => $statement->fetchColumn(),
-            'total' => null,
-            'total_location' => $this->total(),
-            'total_catalog' => [],
-            'catalogs' => CatalogData::all(
-                $this->settings,
-                $this->database,
-            ),
-        ];
-
-        foreach ($context['total_location'] as $catalog => $totals) {
-            $context['total_catalog'][$catalog] = \array_sum($totals);
-        }
-
-        $context['total'] = \array_sum($context['total_catalog']);
-
         try {
+            $context = [
+                'iframe' => !\is_null($route) &&
+                    $route->getName() === 'iframe',
+                'updated' => $statement->fetchColumn(),
+                'total' => null,
+                'total_location' => $this->total(),
+                'total_catalog' => [],
+                'catalogs' => CatalogData::all(
+                    $this->settings,
+                    $this->database,
+                ),
+            ];
+
+            foreach ($context['total_location'] as $catalog => $totals) {
+                $context['total_catalog'][$catalog] = \array_sum($totals);
+            }
+
+            $context['total'] = \array_sum($context['total_catalog']);
+
             $this->render($this->template(), $context);
         } catch (\Throwable $exception) {
             throw new HttpInternalServerErrorException(

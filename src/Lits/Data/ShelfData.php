@@ -45,8 +45,8 @@ final class ShelfData extends DatabaseData
     }
 
     /**
-     * @throws \PDOException
      * @throws DuplicateInsertException
+     * @throws \PDOException
      */
     public function save(): void
     {

@@ -30,48 +30,48 @@ final class ShelvesAction extends AuthDatabaseAction
             'modules' => $this->modules(),
         ];
 
-        if (isset($this->data['module'])) {
-            $context['module'] = $this->module(
-                $this->data['module'],
-                $context['modules'],
-            );
-
-            $context['sides'] = $this->sides($context['module']);
-
-            if (isset($this->data['side'])) {
-                $context['side'] = $this->side(
-                    $this->data['side'],
-                    $context['module'],
-                    $context['sides'],
-                );
-
-                $context['sections'] = $this->sections(
-                    $context['module'],
-                    $context['side'],
-                );
-
-                $context['shelves'] = $this->shelves(
-                    $context['module'],
-                    $context['side'],
-                );
-
-                $context['missing'] = $this->missing(
-                    $context['module'],
-                    $context['side'],
-                );
-
-                $context['trays'] = TrayData::all(
-                    $this->settings,
-                    $this->database,
-                );
-            }
-        } elseif (\count($context['modules']) === 1) {
-            $this->redirectModule((string) \reset($context['modules']));
-
-            return;
-        }
-
         try {
+            if (isset($this->data['module'])) {
+                $context['module'] = $this->module(
+                    $this->data['module'],
+                    $context['modules'],
+                );
+
+                $context['sides'] = $this->sides($context['module']);
+
+                if (isset($this->data['side'])) {
+                    $context['side'] = $this->side(
+                        $this->data['side'],
+                        $context['module'],
+                        $context['sides'],
+                    );
+
+                    $context['sections'] = $this->sections(
+                        $context['module'],
+                        $context['side'],
+                    );
+
+                    $context['shelves'] = $this->shelves(
+                        $context['module'],
+                        $context['side'],
+                    );
+
+                    $context['missing'] = $this->missing(
+                        $context['module'],
+                        $context['side'],
+                    );
+
+                    $context['trays'] = TrayData::all(
+                        $this->settings,
+                        $this->database,
+                    );
+                }
+            } elseif (\count($context['modules']) === 1) {
+                $this->redirectModule((string) \reset($context['modules']));
+
+                return;
+            }
+
             $this->render($this->template(), $context);
         } catch (\Throwable $exception) {
             throw new HttpInternalServerErrorException(

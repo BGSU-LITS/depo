@@ -9,24 +9,24 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "ext-PDO": "*",
+        "php": "^8.5",
         "ext-date": "*",
-        "bgsu-lits/framework": "^2.2",
-        "bgsu-lits/framework-auth": "^2.2",
-        "bgsu-lits/framework-database": "^2.2",
-        "latitude/latitude": "^4.2",
-        "league/csv": "^9.7",
-        "lulco/phoenix": "^2.5",
-        "slim/http": "^1.1",
-        "slim/slim": "^4.2",
-        "thecodingmachine/safe": "^3.2",
+        "ext-pdo": "*",
+        "bgsu-lits/framework": "^2.3",
+        "bgsu-lits/framework-auth": "^2.3",
+        "bgsu-lits/framework-database": "^2.3",
+        "latitude/latitude": "^4.4",
+        "league/csv": "^9.31",
+        "lulco/phoenix": "^3.1",
+        "slim/http": "^1.4",
+        "slim/slim": "^4.16",
+        "thecodingmachine/safe": "^3.5",
         "ulrichsg/getopt-php": "^4.0"
     },
     "require-dev": {
-        "bamarni/composer-bin-plugin": "^1.3",
+        "bamarni/composer-bin-plugin": "^1.9",
         "neronmoon/scriptsdev": "^0.1.9",
-        "phpunit/phpunit": "^9",
+        "phpunit/phpunit": "^13",
         "roave/security-advisories": "dev-master"
     },
     "autoload": {
@@ -40,6 +40,7 @@
     "config": {
         "allow-plugins": {
             "bamarni/composer-bin-plugin": true,
+            "cweagans/composer-patches": true,
             "neronmoon/scriptsdev": true
         },
         "sort-packages": true

@@ -104,9 +104,9 @@ final class TrayData extends DatabaseData
     }
 
     /**
-     * @throws \PDOException
      * @throws DuplicateInsertException
      * @throws InvalidDataException
+     * @throws \PDOException
      */
     public function save(): void
     {
@@ -134,7 +134,10 @@ final class TrayData extends DatabaseData
         }
     }
 
-    /** @return array<string, self> */
+    /**
+     * @return array<string, TrayData>
+     * @throws InvalidDataException
+     */
     public static function all(Settings $settings, Database $database): array
     {
         $statement = $database->execute(

@@ -19,11 +19,14 @@ final class CatalogsAction extends AuthDatabaseAction
     #[\Override]
     public function action(): void
     {
-        $context = [
-            'catalogs' => CatalogData::all($this->settings, $this->database),
-        ];
-
         try {
+            $context = [
+                'catalogs' => CatalogData::all(
+                    $this->settings,
+                    $this->database,
+                ),
+            ];
+
             $this->render($this->template(), $context);
         } catch (\Throwable $exception) {
             throw new HttpInternalServerErrorException(

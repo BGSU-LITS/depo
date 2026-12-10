@@ -18,7 +18,11 @@ final class ItemStateCommand extends DatabaseCommand
     #[\Override]
     public function command(): void
     {
-        $rows = ItemData::setState($this->settings, $this->database);
+        try {
+            $rows = ItemData::setState($this->settings, $this->database);
+        } catch (\Throwable $exception) {
+            throw new FailedCommandException(previous: $exception);
+        }
 
         Command::output(
             'Updated ' . \number_format($rows) .

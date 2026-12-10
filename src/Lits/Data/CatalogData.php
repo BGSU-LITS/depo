@@ -90,7 +90,10 @@ final class CatalogData extends DatabaseData
         }
     }
 
-    /** @return array<string, self> */
+    /**
+     * @return array<string, CatalogData>
+     * @throws InvalidDataException
+     */
     public static function all(Settings $settings, Database $database): array
     {
         $statement = $database->execute(

@@ -97,9 +97,9 @@ final class ItemData extends DatabaseData
     }
 
     /**
-     * @throws \PDOException
-     * @throws InvalidDataException
      * @throws DatetimeException
+     * @throws InvalidDataException
+     * @throws \PDOException
      */
     public function save(): void
     {
@@ -182,6 +182,7 @@ final class ItemData extends DatabaseData
         ');
     }
 
+    /** @throws InvalidDataException */
     public static function setState(
         Settings $settings,
         Database $database,
@@ -218,7 +219,6 @@ final class ItemData extends DatabaseData
     ): ?DateTimeImmutable {
         if (isset($row[$key])) {
             try {
-                /** @psalm-var string $date */
                 $date = preg_replace(
                     [
                         '/^(\d{2})-(\d{2})-(\d{2})$/',

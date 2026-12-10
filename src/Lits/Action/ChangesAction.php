@@ -21,8 +21,8 @@ final class ChangesAction extends AuthDatabaseAction
     use DateTrait;
 
     /**
-     * @throws HttpInternalServerErrorException
      * @throws HttpBadRequestException
+     * @throws HttpInternalServerErrorException
      */
     #[\Override]
     public function action(): void
@@ -49,12 +49,12 @@ final class ChangesAction extends AuthDatabaseAction
     {
         $context = $this->dateContext();
 
-        $context['catalogs'] = CatalogData::all(
-            $this->settings,
-            $this->database,
-        );
-
         try {
+            $context['catalogs'] = CatalogData::all(
+                $this->settings,
+                $this->database,
+            );
+
             $context['date_start'] = $this->dateStart();
             $context['date_end'] = $this->dateEnd();
             $context['date_days'] = (int) $context['date_start']
@@ -83,14 +83,20 @@ final class ChangesAction extends AuthDatabaseAction
                 'Could not retrieve totals',
                 $exception,
             );
+        } catch (\Throwable $exception) {
+            throw new HttpInternalServerErrorException(
+                $this->request,
+                null,
+                $exception,
+            );
         }
 
         return $context;
     }
 
     /**
-     * @throws HttpBadRequestException
      * @throws DatetimeException
+     * @throws HttpBadRequestException
      */
     private function dateStart(): DateTimeImmutable
     {
@@ -113,8 +119,8 @@ final class ChangesAction extends AuthDatabaseAction
     }
 
     /**
-     * @throws HttpBadRequestException
      * @throws DatetimeException
+     * @throws HttpBadRequestException
      */
     private function dateEnd(): DateTimeImmutable
     {
